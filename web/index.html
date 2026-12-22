@@ -62,7 +62,7 @@
       </div>
     </div>
     <div class="counts" id="cal-counts"></div>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board">
         <thead>
           <tr><th>Company</th><th>Filing</th><th>Due</th><th>Status</th><th>What to do</th></tr>
@@ -79,7 +79,7 @@
   <!-- ───────── companies ───────── -->
   <section class="card panel" id="panel-companies" hidden>
     <h2>Companies</h2>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Name</th><th>SEC registration</th><th>Kind</th><th>Fiscal year end</th><th></th></tr></thead>
         <tbody id="co-rows"></tbody>
@@ -147,7 +147,7 @@
 
       <h4>Annual meetings</h4>
       <p class="hint">The General Information Sheet is counted from the date the meeting was actually held, so this is the field that sets the deadline.</p>
-      <div class="tablewrap">
+      <div tabindex="0" class="tablewrap">
         <table class="breakdown">
           <thead><tr><th>Year</th><th>Meeting date</th><th>Status</th><th>GIS due</th><th></th></tr></thead>
           <tbody id="mt-rows"></tbody>
@@ -177,7 +177,7 @@
       <div id="co-delinquency"></div>
 
       <h4>Five-year record</h4>
-      <div class="tablewrap">
+      <div tabindex="0" class="tablewrap">
         <table class="breakdown">
           <thead><tr><th>Year</th><th>Filing</th><th>Due</th><th>Filed</th><th>Proof reference</th><th>Standing</th></tr></thead>
           <tbody id="co-history"></tbody>
@@ -234,7 +234,7 @@
       <div class="btnrow"><button class="btn primary" type="submit">Record the filing</button></div>
     </form>
 
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Company</th><th>Filing</th><th>Year</th><th>Filed on</th><th>Proof reference</th><th></th></tr></thead>
         <tbody id="fi-rows"></tbody>
@@ -261,7 +261,7 @@
 
     <h3>Non-working days</h3>
     <p class="hint">A submission made on a Saturday, Sunday or holiday counts as filed on the next working day, so a deadline landing on one is not a grace day. Philippine holidays are proclaimed yearly and this tool never goes online, so add the ones that matter from the proclamation.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Date</th><th>Name</th><th></th></tr></thead>
         <tbody id="se-holidays"></tbody>
@@ -275,7 +275,7 @@
 
     <h3>Deadlines you have been given</h3>
     <p class="hint">The Commission issues a filing schedule each season and has revised it mid-season by notice. When a date appears that this build does not hold, put it here with the issuance that set it, and the calendar will use it.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Filing</th><th>Filing year</th><th>Company</th><th>Due</th><th>Issuance</th><th></th></tr></thead>
         <tbody id="se-overrides"></tbody>
@@ -310,7 +310,7 @@
   <section class="card panel" id="panel-rules" hidden>
     <h2>Every rule this tool counts with</h2>
     <p class="hint" id="rules-asof"></p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Rule</th><th>What it says</th><th>Where it comes from</th></tr></thead>
         <tbody id="rules-rows"></tbody>
@@ -318,7 +318,7 @@
     </div>
 
     <h3>The dated schedule this build carries</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown">
         <thead><tr><th>Filing</th><th>Fiscal year end</th><th>Deadline</th><th>Where it comes from</th></tr></thead>
         <tbody id="rules-schedule"></tbody>
@@ -345,5 +345,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>
