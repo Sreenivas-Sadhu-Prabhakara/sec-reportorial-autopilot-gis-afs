@@ -161,10 +161,10 @@
       var due = o.known ? o.due : "not yet known";
       var row = h("tr", null,
         h("td", null, o.companyName),
-        h("td", { class: "nowrap" }, o.requirement === "gis" ? "GIS" : shortOf(o.requirement)),
-        h("td", { class: "when" }, due),
-        h("td", null, h("span", { class: "badge " + tierClass(o) }, o.tierLabel)),
-        h("td", { class: "act" }, o.action));
+        h("td", { class: "nowrap", "data-label": "Filing" }, o.requirement === "gis" ? "GIS" : shortOf(o.requirement)),
+        h("td", { class: "when", "data-label": "Due" }, due),
+        h("td", { "data-label": "Status" }, h("span", { class: "badge " + tierClass(o) }, o.tierLabel)),
+        h("td", { class: "act", "data-label": "What to do" }, o.action));
       body.appendChild(row);
 
       var why = h("td", { colspan: "5" });

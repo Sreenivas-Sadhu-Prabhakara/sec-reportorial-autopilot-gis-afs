@@ -1,6 +1,9 @@
 package secfiling
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // GISDeadline works out when the General Information Sheet falls due for one
 // company in one year.
@@ -120,18 +123,33 @@ func afsDaysFor(class FilerClass) int {
 // under. The tool holds no asset figures, so it states the test rather than
 // answering it.
 func AuditRuleFor(e EntityType, fye Date) string {
-	var out string
-	if fye.Before(MustParseDate(AuditThresholdFromFYE)) {
-		out = fmt.Sprintf("Audit: for a fiscal year ended before %s, the SEC wants these audited by an independent CPA if total assets or total liabilities are %s or more; below that, certified under oath by the President and Treasurer (Section 177, Revised Corporation Code). The BIR applies its own test; check the rule for that year.",
-			MustParseDate(AuditThresholdFromFYE), Pesos(AuditThresholdBeforePesos))
-	} else {
-		out = fmt.Sprintf("Audit: the SEC wants these audited by an independent CPA only if total assets or total liabilities exceed %s; at or below that, file them with a Statement of Management's Responsibility (SEC Memorandum Circular No. 4, Series of 2026, for fiscal years ending on or after %s). The BIR has its own test: audited statements if yearly gross sales or receipts exceed %s (NIRC Section 232(A), as amended by RA 11976). The filing dates are the same either way.",
-			Pesos(AuditThresholdPesos), MustParseDate(AuditThresholdFromFYE), Pesos(BIRAuditGrossSalesPesos))
+	from := MustParseDate(AuditThresholdFromFYE)
+	current := !fye.Before(from)
+	bir := " The BIR applies its own test; check the rule for that year."
+	if current {
+		bir = fmt.Sprintf(" The BIR has its own test: audited statements if yearly gross sales or receipts exceed %s (NIRC Section 232(A), as amended by RA 10963). The filing dates are the same either way.",
+			Pesos(BIRAuditGrossSalesPesos))
 	}
-	if e.IsForeign() {
-		out += " This build has not checked how the threshold applies to a foreign corporation; confirm with the Commission."
+	// Both SEC size tests are written for domestic corporations (MC 4 names
+	// stock and non-stock corporations); a partnership or a foreign
+	// corporation's office is not told a corporate test as if it were its own.
+	if e == EntityPartnership || e.IsForeign() {
+		return fmt.Sprintf("Audit: the SEC's size test (Section 177, Revised Corporation Code; for fiscal years ending on or after %s, SEC Memorandum Circular No. 4, Series of 2026) is written for domestic corporations. This build has not checked which test applies to a %s; confirm with the Commission whether these statements must be audited.",
+			from, lowerFirst(e.Label())) + bir
 	}
-	return out
+	if !current {
+		return fmt.Sprintf("Audit: for a fiscal year ended before %s, the SEC wants these audited by an independent CPA if total assets or total liabilities are %s or more; below that, certified under oath by the President and Treasurer (Section 177, Revised Corporation Code).",
+			from, Pesos(AuditThresholdBeforePesos)) + bir
+	}
+	return fmt.Sprintf("Audit: the SEC wants these audited by an independent CPA only if total assets or total liabilities exceed %s; at or below that, file them with a Statement of Management's Responsibility (SEC Memorandum Circular No. 4, Series of 2026, for fiscal years ending on or after %s).",
+		Pesos(AuditThresholdPesos), from) + bir
+}
+
+func lowerFirst(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToLower(s[:1]) + s[1:]
 }
 
 // Pesos writes a whole-peso amount with thousands separators.

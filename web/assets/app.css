@@ -75,4 +75,13 @@
 
 @media (max-width: 520px) {
   .row2 { grid-template-columns: 1fr; }
+  /* The calendar board stacks on a phone: its "why" lines (basis, audit test) must be readable without scrolling sideways. */
+  .board thead { display: none; }
+  .board tr { display: block; }
+  .board tr:not(.why) { padding-top: 10px; }
+  .board td { display: flex; justify-content: space-between; gap: 12px; padding: 2px 4px; border: 0; }
+  .board tr:not(.why) td:first-child { font-weight: 600; }
+  .board td[data-label]::before { content: attr(data-label); color: var(--ink-3); flex: none; }
+  .board .when { white-space: normal; }
+  .board tr.why td { display: block; padding: 6px 4px 10px; border-bottom: 1px solid var(--line); }
 }

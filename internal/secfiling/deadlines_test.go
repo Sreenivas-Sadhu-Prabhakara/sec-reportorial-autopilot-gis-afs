@@ -202,8 +202,18 @@ func TestAuditRuleIsPickedByTheFiscalYearEnd(t *testing.T) {
 	if strings.Contains(cur, "600,000") || strings.Contains(cur, "not checked") {
 		t.Errorf("a domestic 2025 year end should state only the current rule, got %q", cur)
 	}
-	if !strings.Contains(AuditRuleFor(EntityBranch, MustParseDate("2025-12-31")), "foreign corporation") {
-		t.Error("a foreign branch should be told the threshold was not checked for it")
+	if !strings.Contains(cur, "as amended by RA 10963") || strings.Contains(cur, "11976") {
+		t.Errorf("the PHP 3 million BIR test dates from RA 10963 (TRAIN), got %q", cur)
+	}
+	// a partnership or a foreign corporation's office is not handed a corporate test as its own
+	for _, e := range []EntityType{EntityPartnership, EntityBranch, EntityRepOffice} {
+		for _, fye := range []string{"2025-12-30", "2025-12-31"} {
+			a := AuditRuleFor(e, MustParseDate(fye))
+			if !strings.Contains(a, "has not checked which test applies to a "+lowerFirst(e.Label())) ||
+				strings.Contains(a, "the SEC wants these audited") || strings.Contains(a, "certified under oath by the President") {
+				t.Errorf("%s, FY ended %s: %q", e, fye, a)
+			}
+		}
 	}
 	if Pesos(600_000) != "PHP 600,000" || Pesos(999) != "PHP 999" || Pesos(1_000) != "PHP 1,000" {
 		t.Errorf("pesos formatting: %s %s %s", Pesos(600_000), Pesos(999), Pesos(1_000))

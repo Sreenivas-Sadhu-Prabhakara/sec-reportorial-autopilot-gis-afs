@@ -73,7 +73,8 @@ place, and every one of them is overridable from the Settings tab without rebuil
 | Revocation | a 6th offence after notice of delinquency | SEC MC No. 6, s. 2024 |
 | SEC audit test, fiscal years ending on or after 31 December 2025 | audited by an independent CPA only if total assets or total liabilities exceed PHP 3,000,000; otherwise filed with a Statement of Management's Responsibility. Same deadline either way | SEC MC No. 4, s. 2026 (20 January 2026), as reported by [Grant Thornton Philippines](https://www.grantthornton.com.ph/technical-alerts/accounting-alert/2025/amendments-to-the-application-of-audit-thresholds-under-revised-src-rule-68/) and [Inquirer](https://business.inquirer.net/569983/sec-frees-micro-firms-from-audit-requirement); checked 29 December 2026. Official text not read |
 | SEC audit test, earlier fiscal years | audited if total assets or total liabilities are PHP 600,000 or more; otherwise certified under oath by the President and Treasurer | RA 11232, Sec. 177 |
-| BIR audit test (separate) | audited statements when yearly gross sales or receipts exceed PHP 3,000,000 | NIRC Sec. 232(A), as amended by RA 11976 |
+| BIR audit test (separate) | audited statements when yearly gross sales or receipts exceed PHP 3,000,000 | NIRC Sec. 232(A), as amended by RA 10963 (TRAIN Law); [KPMG Philippines](https://kpmg.com/ph/en/services/tax/accounting-and-reporting-requirements.html), checked 29 December 2026 |
+| Partnerships and offices of foreign corporations | the two SEC size tests above are written for domestic corporations; the tool says it has not checked the test for these and asks you to confirm with the Commission | SEC MC No. 4, s. 2026 names stock and non-stock corporations ([Grant Thornton Philippines](https://www.grantthornton.com.ph/technical-alerts/accounting-alert/2025/amendments-to-the-application-of-audit-thresholds-under-revised-src-rule-68/)) |
 
 ### The registration number does not set the AFS window
 

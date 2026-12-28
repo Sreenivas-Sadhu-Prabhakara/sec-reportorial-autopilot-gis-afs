@@ -104,8 +104,9 @@ const (
 
 	// BIRAuditGrossSalesPesos is the Bureau of Internal Revenue's separate test:
 	// statements audited by a CPA when yearly gross sales or receipts exceed
-	// it. Source: NIRC Section 232(A), as amended by RA 11976 (Ease of Paying
-	// Taxes Act, in force 22 January 2024).
+	// it. Source: NIRC Section 232(A), as amended by RA 10963 (TRAIN Law, from
+	// 1 January 2018); KPMG Philippines, "Accounting and reporting
+	// requirements", checked 29 December 2026.
 	BIRAuditGrossSalesPesos = 3_000_000
 )
 
