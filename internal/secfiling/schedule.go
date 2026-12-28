@@ -85,6 +85,28 @@ const (
 	// Source: SEC Memorandum Circular No. 16, Series of 2026 (13 May 2026).
 	MonthlyPenaltySuspendedFrom  = "2026-05-14"
 	MonthlyPenaltySuspendedUntil = "2026-12-31"
+
+	// AuditThresholdPesos is the SEC audit test for financial statements of a
+	// fiscal year ending on or after AuditThresholdFromFYE: audited by an
+	// independent CPA only if total assets or total liabilities exceed it; at
+	// or below it, filed with a Statement of Management's Responsibility.
+	// Source: SEC Memorandum Circular No. 4, Series of 2026 (20 January 2026),
+	// as reported by Grant Thornton Philippines and the business press;
+	// checked 29 December 2026.
+	AuditThresholdPesos   = 3_000_000
+	AuditThresholdFromFYE = "2025-12-31"
+
+	// AuditThresholdBeforePesos is the test for a fiscal year ended before
+	// AuditThresholdFromFYE: audited if total assets or total liabilities are
+	// this amount or more; below it, certified under oath by the President
+	// and Treasurer. Source: Section 177, Revised Corporation Code (RA 11232).
+	AuditThresholdBeforePesos = 600_000
+
+	// BIRAuditGrossSalesPesos is the Bureau of Internal Revenue's separate test:
+	// statements audited by a CPA when yearly gross sales or receipts exceed
+	// it. Source: NIRC Section 232(A), as amended by RA 11976 (Ease of Paying
+	// Taxes Act, in force 22 January 2024).
+	BIRAuditGrossSalesPesos = 3_000_000
 )
 
 // The dated deadlines the Commission published for the filing season that was
@@ -144,7 +166,8 @@ type Requirement string
 const (
 	// RequirementGIS is the General Information Sheet.
 	RequirementGIS Requirement = "gis"
-	// RequirementAFS is the Audited Financial Statements filed on their own.
+	// RequirementAFS is the Annual Financial Statements filed on their own,
+	// audited or not depending on the company's size (see AuditRuleFor).
 	RequirementAFS Requirement = "afs"
 	// RequirementForm17A is the Annual Report on SEC Form 17-A with the AFS
 	// attached, filed by issuers and public companies.
@@ -160,7 +183,7 @@ func (r Requirement) Label() string {
 	case RequirementGIS:
 		return "General Information Sheet"
 	case RequirementAFS:
-		return "Audited Financial Statements"
+		return "Annual Financial Statements"
 	case RequirementForm17A:
 		return "Annual Report (SEC Form 17-A) with AFS"
 	case RequirementForm52AR:
@@ -271,6 +294,7 @@ type Deadline struct {
 	Source      string      `json:"source,omitempty"`
 	Indicative  bool        `json:"indicative"`
 	Reason      string      `json:"reason,omitempty"`
+	Audit       string      `json:"audit,omitempty"`
 	Overridden  bool        `json:"overridden,omitempty"`
 	Provisional bool        `json:"provisional,omitempty"`
 }

@@ -114,7 +114,36 @@ func afsDaysFor(class FilerClass) int {
 	return AFSDaysOrdinaryNonDecemberFYE
 }
 
-// AFSDeadline works out when the audited financial statements fall due for one
+// AuditRuleFor says whether the SEC wants an ordinary filer's statements for
+// the fiscal year ended fye audited. The threshold is picked by the fiscal
+// year end, so statements of an earlier year keep the rule they were made
+// under. The tool holds no asset figures, so it states the test rather than
+// answering it.
+func AuditRuleFor(e EntityType, fye Date) string {
+	var out string
+	if fye.Before(MustParseDate(AuditThresholdFromFYE)) {
+		out = fmt.Sprintf("Audit: for a fiscal year ended before %s, the SEC wants these audited by an independent CPA if total assets or total liabilities are %s or more; below that, certified under oath by the President and Treasurer (Section 177, Revised Corporation Code). The BIR applies its own test; check the rule for that year.",
+			MustParseDate(AuditThresholdFromFYE), Pesos(AuditThresholdBeforePesos))
+	} else {
+		out = fmt.Sprintf("Audit: the SEC wants these audited by an independent CPA only if total assets or total liabilities exceed %s; at or below that, file them with a Statement of Management's Responsibility (SEC Memorandum Circular No. 4, Series of 2026, for fiscal years ending on or after %s). The BIR has its own test: audited statements if yearly gross sales or receipts exceed %s (NIRC Section 232(A), as amended by RA 11976). The filing dates are the same either way.",
+			Pesos(AuditThresholdPesos), MustParseDate(AuditThresholdFromFYE), Pesos(BIRAuditGrossSalesPesos))
+	}
+	if e.IsForeign() {
+		out += " This build has not checked how the threshold applies to a foreign corporation; confirm with the Commission."
+	}
+	return out
+}
+
+// Pesos writes a whole-peso amount with thousands separators.
+func Pesos(n int64) string {
+	s := fmt.Sprint(n)
+	for i := len(s) - 3; i > 0; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return "PHP " + s
+}
+
+// AFSDeadline works out when the annual financial statements fall due for one
 // company in one filing year.
 //
 // This is the part of the Philippine schedule that has moved. Earlier seasons
@@ -131,6 +160,9 @@ func AFSDeadline(c *Company, settings Settings, filingYear int) Deadline {
 	d := Deadline{
 		Requirement: req,
 		Period:      fmt.Sprintf("fiscal year ended %s", fye),
+	}
+	if c.FilerClass == FilerOrdinary {
+		d.Audit = AuditRuleFor(c.EntityType, fye)
 	}
 
 	if o, ok := settings.override(c.ID, req, filingYear); ok {

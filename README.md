@@ -1,15 +1,18 @@
-# SEC Reportorial Calendar — General Information Sheet &amp; Audited Financial Statements
+# SEC Reportorial Calendar — General Information Sheet &amp; Annual Financial Statements
 
 A single Go binary that tracks the reportorial deadlines of a Philippine SEC-registered
 entity: the **General Information Sheet**, whose deadline is counted from that company's
-own annual meeting, and the **audited financial statements**, due on the schedule the
-Commission publishes for the season. It runs on your own machine, serves a small
+own annual meeting, and the **annual financial statements** (AFS), due on the schedule the
+Commission publishes for the season. Whether those statements must be audited depends on
+the company's size; the tool states the test that applies to each fiscal year. It runs on your own machine, serves a small
 interface on `127.0.0.1`, stores everything in one JSON file beside you, and makes no
 outbound network connections of any kind.
 
 **It records and reminds. It does not file anything with the Securities and Exchange
 Commission.** There is no eFAST integration, no portal connection, and nothing is
 submitted or sent anywhere. Every filing is still made by you, in eFAST.
+
+It is part of [Open MSME](https://sreenivas-sadhu-prabhakara.github.io/openmsme/), free open-source tools for micro and small businesses in India and the Philippines.
 
 ## What it does
 
@@ -68,6 +71,9 @@ place, and every one of them is overridable from the Settings tab without rebuil
 | Per-month component of the fine | suspended 14 May 2026 – 31 December 2026; basic fine unaffected | SEC MC No. 16, s. 2026 |
 | Delinquent status | 3 failures to submit, consecutively or intermittently, within 5 years | RA 11232, Sec. 177; guidelines in SEC MC No. 19, s. 2023 |
 | Revocation | a 6th offence after notice of delinquency | SEC MC No. 6, s. 2024 |
+| SEC audit test, fiscal years ending on or after 31 December 2025 | audited by an independent CPA only if total assets or total liabilities exceed PHP 3,000,000; otherwise filed with a Statement of Management's Responsibility. Same deadline either way | SEC MC No. 4, s. 2026 (20 January 2026), as reported by [Grant Thornton Philippines](https://www.grantthornton.com.ph/technical-alerts/accounting-alert/2025/amendments-to-the-application-of-audit-thresholds-under-revised-src-rule-68/) and [Inquirer](https://business.inquirer.net/569983/sec-frees-micro-firms-from-audit-requirement); checked 29 December 2026. Official text not read |
+| SEC audit test, earlier fiscal years | audited if total assets or total liabilities are PHP 600,000 or more; otherwise certified under oath by the President and Treasurer | RA 11232, Sec. 177 |
+| BIR audit test (separate) | audited statements when yearly gross sales or receipts exceed PHP 3,000,000 | NIRC Sec. 232(A), as amended by RA 11976 |
 
 ### The registration number does not set the AFS window
 

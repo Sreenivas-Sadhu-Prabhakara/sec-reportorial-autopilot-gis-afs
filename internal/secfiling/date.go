@@ -1,6 +1,6 @@
 // Package secfiling holds the reportorial rules this tool applies for a
 // Philippine corporation: when the General Information Sheet falls due, when
-// the Audited Financial Statements fall due, how close the next deadline is,
+// the Annual Financial Statements fall due, how close the next deadline is,
 // and what a missed filing leads to.
 //
 // Everything here is a pure function over plain values. No clock is read

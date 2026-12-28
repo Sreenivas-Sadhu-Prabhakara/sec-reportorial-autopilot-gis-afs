@@ -185,7 +185,51 @@ func TestGISForAnOPCSaysTheCircularDoesNotNameIt(t *testing.T) {
 	}
 }
 
-// ───────────────────────── Audited Financial Statements ──────────────────────
+// ───────────────────────── Annual Financial Statements ───────────────────────
+
+func TestAuditRuleIsPickedByTheFiscalYearEnd(t *testing.T) {
+	// last fiscal year end under the old PHP 600,000 rule, and the first under PHP 3 million
+	old := AuditRuleFor(EntityStock, MustParseDate("2025-12-30"))
+	if !strings.Contains(old, "PHP 600,000 or more") || strings.Contains(old, "3,000,000") {
+		t.Errorf("fiscal year ended 2025-12-30 should keep the PHP 600,000 rule, got %q", old)
+	}
+	cur := AuditRuleFor(EntityStock, MustParseDate("2025-12-31"))
+	for _, want := range []string{"exceed PHP 3,000,000", "Statement of Management's Responsibility", "Memorandum Circular No. 4, Series of 2026", "gross sales or receipts exceed PHP 3,000,000"} {
+		if !strings.Contains(cur, want) {
+			t.Errorf("fiscal year ended 2025-12-31: missing %q in %q", want, cur)
+		}
+	}
+	if strings.Contains(cur, "600,000") || strings.Contains(cur, "not checked") {
+		t.Errorf("a domestic 2025 year end should state only the current rule, got %q", cur)
+	}
+	if !strings.Contains(AuditRuleFor(EntityBranch, MustParseDate("2025-12-31")), "foreign corporation") {
+		t.Error("a foreign branch should be told the threshold was not checked for it")
+	}
+	if Pesos(600_000) != "PHP 600,000" || Pesos(999) != "PHP 999" || Pesos(1_000) != "PHP 1,000" {
+		t.Errorf("pesos formatting: %s %s %s", Pesos(600_000), Pesos(999), Pesos(1_000))
+	}
+}
+
+func TestAuditRuleOnlyForOrdinaryFilers(t *testing.T) {
+	co := company()
+	if a := AFSDeadline(co, settings(), 2026).Audit; !strings.Contains(a, "3,000,000") {
+		t.Errorf("an ordinary filer's 2025 statements should carry the PHP 3 million test, got %q", a)
+	}
+	co.FiscalYearEndMonth, co.FiscalYearEndDay = 6, 30 // FY ended 30 June 2025: still the old rule
+	if a := AFSDeadline(co, settings(), 2025).Audit; !strings.Contains(a, "600,000") {
+		t.Errorf("a fiscal year ended before 31 December 2025 keeps the old test, got %q", a)
+	}
+	for _, class := range []FilerClass{FilerListedOrPublic, FilerBrokerDealer, FilerCOAAudited} {
+		co := company()
+		co.FilerClass = class
+		if a := AFSDeadline(co, settings(), 2026).Audit; a != "" {
+			t.Errorf("%s: the size test is not shown for this filer class, got %q", class, a)
+		}
+	}
+	if RequirementAFS.Label() != "Annual Financial Statements" {
+		t.Errorf("label = %q", RequirementAFS.Label())
+	}
+}
 
 func TestAFSDeadlineUsesThePublishedDateForADecemberYearEnd(t *testing.T) {
 	cases := []struct {

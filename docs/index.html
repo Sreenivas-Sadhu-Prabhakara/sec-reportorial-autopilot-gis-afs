@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
-<meta name="description" content="A free, offline tool that tracks SEC reportorial deadlines for Philippine corporations: the General Information Sheet counted from your own annual meeting, and the audited financial statements on the schedule the Commission published.">
+<meta name="description" content="A free, offline tool that tracks SEC reportorial deadlines for Philippine corporations: the General Information Sheet counted from your own annual meeting, and the annual financial statements on the schedule the Commission published.">
 <title>SEC Reportorial Calendar · Open MSME</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="assets/theme-init.js"></script>
@@ -27,7 +27,7 @@
   <section class="hero">
     <p class="eyebrow">Professional &amp; business services · Philippines</p>
     <h1>SEC reportorial deadline tracker for Philippine corporations</h1>
-    <p class="lede">The General Information Sheet is due thirty calendar days after your own annual meeting, so no two corporations share that date. The audited financial statements are due on the schedule the Commission publishes for the season — a schedule that has moved, and moved again mid-season. This keeps both, per company, with escalating reminders and a record of what was filed and the reference it came back with.</p>
+    <p class="lede">The General Information Sheet is due thirty calendar days after your own annual meeting, so no two corporations share that date. The annual financial statements are due on the schedule the Commission publishes for the season — a schedule that has moved, and moved again mid-season. This keeps both, per company, with escalating reminders and a record of what was filed and the reference it came back with.</p>
     <div class="who">
       <span class="pill">Corporations, partnerships and their bookkeepers</span>
       <span class="pill reg">Revised Corporation Code (RA 11232) · SEC MC No. 9, s. 2026</span>
@@ -41,7 +41,7 @@
       <h2>What it does</h2>
       <p>You record each company once: its registered name, its SEC registration number, what kind of registrant it is, when its fiscal year ends, and the date of its annual stockholders' or members' meeting. From that it works out what is due and when, and keeps a filed-or-not record against every deadline with the proof reference the filing came back with.</p>
       <p>The General Information Sheet is the interesting one. Its deadline is <strong>derived from your own meeting date</strong>, not from a calendar date everyone shares, so the tool asks for the meeting and counts thirty calendar days from it. Until a meeting has been held there is no deadline, and the tool says that instead of inventing one.</p>
-      <p>The audited financial statements are the dangerous one. Earlier filing seasons staggered them across weeks by the last digit of the SEC registration number. The circular governing the season this tool was built against does not: it gives every corporation with a 31 December fiscal year end a single date. The tool therefore records your registration number and shows its last digit next to a plain statement that the digit does not set your filing window.</p>
+      <p>The annual financial statements are the dangerous one. Earlier filing seasons staggered them across weeks by the last digit of the SEC registration number. The circular governing the season this tool was built against does not: it gives every corporation with a 31 December fiscal year end a single date. The tool therefore records your registration number and shows its last digit next to a plain statement that the digit does not set your filing window.</p>
 
       <h2>Who it's for</h2>
       <p>Philippine corporations, One Person Corporations, non-stock corporations, registered partnerships and the branch, representative and regional offices of foreign corporations — and most of all the bookkeepers, corporate secretaries and small accounting firms who carry twenty or thirty of them and need one board showing which deadline is closest.</p>
@@ -50,9 +50,10 @@
       <p>Section 177 of the Revised Corporation Code of the Philippines (Republic Act No. 11232) requires every corporation, domestic or foreign, to submit its annual financial statements and General Information Sheet within the period the Commission prescribes. The Commission prescribes that period in a filing-schedule memorandum circular issued each year. For the season this build carries, that is <strong>SEC Memorandum Circular No. 9, Series of 2026</strong>, issued 11 February 2026:</p>
       <ul>
         <li><strong>General Information Sheet</strong> — within <strong>thirty (30) calendar days</strong> from the date of the actual annual stockholders' meeting (stock corporations), the actual annual members' meeting (non-stock corporations), or the anniversary date of the issuance of the SEC licence (foreign corporations). Section 5.</li>
-        <li><strong>Audited financial statements, 31 December fiscal year end</strong> — one date for everybody, originally <strong>29 May 2026</strong> under Section 1, <strong>extended to 15 June 2026</strong> by the SEC Notice dated 14 April 2026 after the Bureau of Internal Revenue moved the annual income tax return deadline to 15 May 2026.</li>
+        <li><strong>Annual financial statements, 31 December fiscal year end</strong> — one date for everybody, originally <strong>29 May 2026</strong> under Section 1, <strong>extended to 15 June 2026</strong> by the SEC Notice dated 14 April 2026 after the Bureau of Internal Revenue moved the annual income tax return deadline to 15 May 2026.</li>
         <li><strong>Other fiscal year ends</strong> — within <strong>120 calendar days</strong> from the end of the fiscal year. Section 2(a).</li>
         <li><strong>Issuers and public companies</strong> covered by Section 17.2 of the Securities Regulation Code — within <strong>105 calendar days</strong> after the end of the fiscal year, attached to the Annual Report on SEC Form 17-A. Section 2(b). Brokers and dealers file SEC Form 52-AR, 110 calendar days after the close of a non-December fiscal year.</li>
+        <li><strong>Does it need an audit?</strong> For a fiscal year ending on or after 31 December 2025 the SEC wants the statements audited only if total assets or total liabilities exceed PHP 3 million; at or below that they go in with a Statement of Management's Responsibility (SEC Memorandum Circular No. 4, Series of 2026). Earlier fiscal years keep the PHP 600,000 test of Section 177 of the Revised Corporation Code. The BIR has its own test: yearly gross sales or receipts above PHP 3 million. The filing dates are the same either way.</li>
         <li><strong>Audited by the Commission on Audit</strong> — outside the dated schedule, filed when that audit concludes with the affidavit and COA letter attached. Section 2(c).</li>
         <li><strong>Filing on a non-working day</strong> — a submission made on a Saturday, Sunday, holiday or during a work suspension counts as filed on the next working day. Section 9. A deadline that lands on a weekend is therefore not a grace day, and the tool shows the last working day on or before it.</li>
       </ul>
@@ -121,7 +122,7 @@ go run .
 
       <div class="note">
         <p><strong>This tool records and reminds. It does not file anything.</strong> It has no connection to eFAST or to any other Commission system, submits nothing, and sends nothing anywhere. Every filing is still made by you, in eFAST.</p>
-        <p>The dates and figures it ships with were checked against the Commission's own issuances on 24 November 2026 and are indicative. The Commission issues a fresh filing-schedule memorandum every season and has revised it mid-season by notice — the 2026 audited financial statements deadline moved from 29 May to 15 June while the season was running. Confirm the current schedule, the current scale of fines and your own tier with the Commission before you rely on anything here. This is not legal or accounting advice.</p>
+        <p>The dates and figures it ships with were checked against the Commission's own issuances on 24 November 2026 and are indicative. The Commission issues a fresh filing-schedule memorandum every season and has revised it mid-season by notice — the 2026 annual financial statements deadline moved from 29 May to 15 June while the season was running. Confirm the current schedule, the current scale of fines and your own tier with the Commission before you rely on anything here. This is not legal or accounting advice.</p>
       </div>
 
       <h2>Licence</h2>

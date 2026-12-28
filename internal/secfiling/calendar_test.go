@@ -127,6 +127,12 @@ func TestCompanyObligationsCoverBothFilingsAndPickUpTheRecord(t *testing.T) {
 	if afs.Due.String() != "2026-06-15" || afs.Tier != TierPrepare {
 		t.Errorf("AFS due %s tier %s, want 2026-06-15 and %s", afs.Due, afs.Tier, TierPrepare)
 	}
+	if !strings.Contains(afs.Action, "if your statements must be audited") || strings.Contains(afs.Action, "the audit sign-off") {
+		t.Errorf("AFS action should not assume an audit: %q", afs.Action)
+	}
+	if gis := (Obligation{Deadline: Deadline{Requirement: RequirementGIS, Due: afs.Due}, Tier: TierPrepare}); strings.Contains(actionFor(gis), "audit") {
+		t.Errorf("the GIS is never audited: %q", actionFor(gis))
+	}
 
 	// Record the GIS filing and it drops to the bottom of the board, carrying
 	// its proof reference.

@@ -1,1 +1,3 @@
 :root{--tool:#6d28d9}
+.foot a { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:440px) { .topbar .themer { margin-left:0; } } /* the phone topbar was 10px too wide */

@@ -219,6 +219,12 @@ func actionFor(o Obligation) string {
 	case TierSoon:
 		return fmt.Sprintf("%s is due in %d days (%s). Book the signatories.", what, o.DaysUntil, o.Due)
 	case TierPrepare:
+		if o.Requirement == RequirementGIS {
+			return fmt.Sprintf("%s is due on %s. Start the draft.", what, o.Due)
+		}
+		if o.Audit != "" {
+			return fmt.Sprintf("%s is due on %s. Start the draft, and book the auditor if your statements must be audited.", what, o.Due)
+		}
 		return fmt.Sprintf("%s is due on %s. Start the draft and the audit sign-off.", what, o.Due)
 	case TierPlan:
 		return fmt.Sprintf("%s is due on %s. Put it in the plan.", what, o.Due)

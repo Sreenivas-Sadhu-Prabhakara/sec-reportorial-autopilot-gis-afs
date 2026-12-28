@@ -145,8 +145,11 @@ func rules() []ruleNote {
 	)
 	return []ruleNote{
 		{"General Information Sheet", fmt.Sprintf("%d calendar days from the date of the actual annual meeting, or from the anniversary of the SEC licence for a foreign corporation", secfiling.GISDaysAfterReckoning), mc9 + ", Section 5"},
-		{"Audited Financial Statements, 31 December year end", fmt.Sprintf("%s for a fiscal year ended 31 December 2025, moved from %s", secfiling.AFSDueFY2025Dec31, secfiling.AFSDueFY2025Dec31Original), mc9 + ", Section 1, as revised by the SEC Notice dated 14 April 2026"},
-		{"Audited Financial Statements, other year ends", fmt.Sprintf("%d calendar days from the end of the fiscal year", secfiling.AFSDaysOrdinaryNonDecemberFYE), mc9 + ", Section 2(a)"},
+		{"Annual Financial Statements, 31 December year end", fmt.Sprintf("%s for a fiscal year ended 31 December 2025, moved from %s", secfiling.AFSDueFY2025Dec31, secfiling.AFSDueFY2025Dec31Original), mc9 + ", Section 1, as revised by the SEC Notice dated 14 April 2026"},
+		{"Annual Financial Statements, other year ends", fmt.Sprintf("%d calendar days from the end of the fiscal year", secfiling.AFSDaysOrdinaryNonDecemberFYE), mc9 + ", Section 2(a)"},
+		{"Audit of the financial statements, fiscal years ending on or after " + secfiling.AuditThresholdFromFYE, fmt.Sprintf("audited by an independent CPA only if total assets or total liabilities exceed %s; otherwise filed with a Statement of Management's Responsibility. The deadline is the same either way", secfiling.Pesos(secfiling.AuditThresholdPesos)), "SEC Memorandum Circular No. 4, Series of 2026 (20 January 2026)"},
+		{"Audit of the financial statements, earlier fiscal years", fmt.Sprintf("audited if total assets or total liabilities are %s or more; otherwise certified under oath by the President and Treasurer", secfiling.Pesos(secfiling.AuditThresholdBeforePesos)), rcc},
+		{"BIR audit test", fmt.Sprintf("audited statements when yearly gross sales or receipts exceed %s", secfiling.Pesos(secfiling.BIRAuditGrossSalesPesos)), "NIRC Section 232(A), as amended by RA 11976"},
 		{"Annual Report on SEC Form 17-A", fmt.Sprintf("%d calendar days after the end of the fiscal year", secfiling.AFSDaysListedOrPublicFYE), mc9 + ", Section 2(b)"},
 		{"SEC Form 52-AR, brokers and dealers", fmt.Sprintf("%d calendar days after the close of the fiscal year", secfiling.AFSDaysBrokerDealerNonDecemberFYE), mc9 + ", Section 2(a)"},
 		{"Filing on a non-working day", "a submission made on a Saturday, Sunday, holiday or during a work suspension counts as filed on the next working day", mc9 + ", Section 9"},

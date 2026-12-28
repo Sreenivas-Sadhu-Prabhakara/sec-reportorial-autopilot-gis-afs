@@ -62,7 +62,7 @@ func run(addr, data string) error {
 	}
 
 	out := log.New(os.Stdout, "", 0)
-	out.Printf("SEC reportorial calendar — General Information Sheet and Audited Financial Statements")
+	out.Printf("SEC reportorial calendar — General Information Sheet and Annual Financial Statements")
 	out.Printf("  open      http://%s", listener.Addr().String())
 	out.Printf("  data file %s", store.Path())
 	out.Printf("  offline   nothing is sent anywhere; this tool files nothing with the Commission")

@@ -3,35 +3,7 @@
 (function () {
   "use strict";
 
-  // ───────── theme ─────────
-  var root = document.documentElement;
-  function storedTheme() { try { return localStorage.getItem("omsme-theme"); } catch (e) { return null; } }
-  function currentTheme() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t;
-    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-  }
-  function paintThemer(b) {
-    if (!b) return;
-    var dark = currentTheme() === "dark";
-    b.textContent = dark ? "☀ Light" : "☾ Dark";
-    b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  }
-  var themer = document.querySelector("[data-themer]");
-  if (themer) {
-    paintThemer(themer);
-    themer.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("omsme-theme", next); } catch (e) { /* private window */ }
-      paintThemer(themer);
-    });
-    if (window.matchMedia) {
-      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
-        if (!storedTheme()) paintThemer(themer);
-      });
-    }
-  }
+  // theme: assets/ui.js runs the Theme button; a second handler here undid every click
 
   // ───────── small helpers ─────────
   function el(id) { return document.getElementById(id); }
@@ -199,6 +171,7 @@
       why.appendChild(h("p", { text: o.period + " — " + o.basis + (o.source ? " (" + o.source + ")" : "") }));
       if (o.safeDayNote) why.appendChild(h("p", { text: o.safeDayNote }));
       if (o.indicative && o.reason) why.appendChild(h("p", { text: o.reason }));
+      if (o.audit) why.appendChild(h("p", { text: o.audit }));
       if (o.overridden) why.appendChild(h("p", { text: "This date was entered by you, not shipped with the tool." }));
       body.appendChild(h("tr", { class: "why" }, why));
     });
@@ -369,6 +342,7 @@
       card.appendChild(h("p", { text: o.period + " — " + o.basis + (o.source ? " (" + o.source + ")" : "") }));
       if (o.safeDayNote) card.appendChild(h("p", { text: o.safeDayNote }));
       if (o.reason) card.appendChild(h("p", { text: o.reason }));
+      if (o.audit) card.appendChild(h("p", { text: o.audit }));
       if (o.exposure && o.exposure.consequence) {
         card.appendChild(h("p", { text: o.exposure.label + ": " + o.exposure.consequence }));
       }
